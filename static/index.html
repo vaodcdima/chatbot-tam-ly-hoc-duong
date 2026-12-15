@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý tâm lý học đường</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <!-- Phông chữ Be Vietnam Pro (đẹp với tiếng Việt). Tải NỀN (media="print" rồi đổi sang "all") để trang hiện ngay,
+       không phải chờ Google Fonts; mạng chậm hoặc mất mạng thì dùng phông của máy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+        media="print" onload="this.media='all'">
+  <!-- Bật giao diện tối ngay từ đầu nếu lần trước chọn tối (tránh trang chớp sáng rồi mới tối) -->
+  <script>try { if (localStorage.getItem("tamly_theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <!-- ?v=... : đổi số này mỗi khi sửa CSS/JS để trình duyệt tải bản mới thay vì dùng bản cũ đã lưu -->
+  <link rel="stylesheet" href="/static/css/theme.css?v=4">
+  <link rel="stylesheet" href="/static/css/chat.css?v=4">
+</head>
+<body>
+
+  <!-- Đầu trang -->
+  <header>
+    <div class="brand">
+      <button class="icon-btn" id="toggle-side" type="button" title="Đóng/mở lịch sử" aria-label="Đóng/mở lịch sử">☰</button>
+      <img class="logo" src="/static/favicon.svg" alt="">
+      <div>
+        <h1>Trợ lý tâm lý học đường</h1>
+        <small>Hỗ trợ tham khảo dựa trên tài liệu, không thay thế chuyên gia tâm lý</small>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="hello"></span>
+      <button class="icon-btn" id="toggle-theme" type="button" title="Giao diện tối" aria-label="Đổi giao diện sáng/tối">🌙</button>
+      <button class="btn" id="btn-login" type="button">Đăng nhập</button>
+      <button class="primary" id="btn-register" type="button">Đăng ký</button>
+      <button class="btn" id="btn-logout" type="button" hidden>Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Cột trái: lịch sử các cuộc trò chuyện -->
+    <aside>
+      <button class="new-chat" id="new-chat" type="button">+ Cuộc trò chuyện mới</button>
+      <div class="side-title">Lịch sử</div>
+      <div id="conv-list"></div>
+    </aside>
+
+    <!-- Cột phải: khung chat -->
+    <div class="chat-col">
+      <!-- Vùng tin nhắn: JavaScript (chat.js) vẽ các bong bóng vào #chat -->
+      <main id="main">
+        <div class="wrap" id="chat"></div>
+      </main>
+
+      <!-- Ô nhập câu hỏi -->
+      <footer>
+        <form id="form">
+          <textarea id="input" rows="1" maxlength="1000" placeholder="Bạn đang gặp khó khăn gì? Hãy chia sẻ với mình..." autofocus></textarea>
+          <button id="send" type="submit">Gửi</button>
+        </form>
+        <div class="foot-note" id="foot-note"></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Hộp đăng nhập -->
+  <dialog id="login-dialog">
+    <form id="login-form">
+      <button type="button" class="close dialog-x" aria-label="Đóng" title="Đóng">×</button>
+      <h2>Đăng nhập</h2>
+      <div class="google-area" hidden><div class="google-btn"></div><div class="or">hoặc</div></div>
+      <input id="login-username" autocomplete="username" placeholder="Tên đăng nhập" required>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Mật khẩu" required>
+      <div class="form-error"></div>
+      <div class="form-buttons">
+        <button type="submit" class="primary">Đăng nhập</button>
+        <button type="button" class="btn close">Hủy</button>
+      </div>
+      <p class="switch">Chưa có tài khoản? <a href="#" id="to-register">Đăng ký</a></p>
+    </form>
+  </dialog>
+
+  <!-- Hộp đăng ký -->
+  <dialog id="register-dialog">
+    <form id="register-form">
+      <button type="button" class="close dialog-x" aria-label="Đóng" title="Đóng">×</button>
+      <h2>Đăng ký</h2>
+      <div class="google-area" hidden><div class="google-btn"></div><div class="or">hoặc</div></div>
+      <input id="reg-username" autocomplete="username" placeholder="Tên đăng nhập" required
+             minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" title="3-30 ký tự: chữ không dấu, số hoặc _">
+      <input id="reg-password" type="password" autocomplete="new-password" placeholder="Mật khẩu" required
+             minlength="6" maxlength="100" title="Ít nhất 6 ký tự">
+      <input id="reg-password2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+      <div class="form-error"></div>
+      <div class="form-buttons">
+        <button type="submit" class="primary">Đăng ký</button>
+        <button type="button" class="btn close">Hủy</button>
+      </div>
+      <p class="switch">Đã có tài khoản? <a href="#" id="to-login">Đăng nhập</a></p>
+    </form>
+  </dialog>
+
+  <script src="/static/js/chat.js?v=4"></script>
+</body>
+</html>

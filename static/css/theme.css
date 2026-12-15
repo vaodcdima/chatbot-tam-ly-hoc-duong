@@ -1,0 +1,61 @@
+/* ==========================================================
+   Bảng màu dùng chung cho giao diện.
+   Mặc định: giao diện SÁNG. Nút 🌙/☀️ trên đầu trang đổi sang tối (nhớ lựa chọn trong trình duyệt).
+   Muốn đổi màu chủ đạo: sửa --accent và --grad (màu chuyển của nút Gửi, bong bóng người dùng).
+   ========================================================== */
+
+:root {
+  --bg: #f6f7fc;            /* nền trang */
+  --bg-glow:                /* các vệt màu loang nhẹ trên nền (xanh trời, tím nhạt, xanh ngọc) */
+    radial-gradient(900px 500px at 0% 0%, #e2ebff 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, #efe6ff 0%, transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, #dff6f1 0%, transparent 60%);
+  --card: #ffffff;          /* nền thẻ, hộp thoại, bong bóng trợ lý */
+  --glass: rgba(255, 255, 255, 0.72);  /* nền trong mờ của đầu trang, cột lịch sử, ô nhập */
+  --text: #1f2440;          /* chữ chính */
+  --muted: #6b7290;         /* chữ phụ */
+  --line: #e4e7f2;          /* đường viền */
+  --hover: #eef0ff;         /* nền khi rê chuột / đang chọn */
+  --shadow: 0 4px 18px rgba(40, 50, 110, 0.08);
+
+  --accent: #6366f1;        /* màu nhấn (link, viền khi chọn) */
+  --accent-text: #ffffff;   /* chữ trên nền màu nhấn */
+  --grad: linear-gradient(135deg, #5b8def 0%, #7c5cf0 100%);
+
+  --user-text: #ffffff;     /* bong bóng người dùng dùng nền --grad */
+  --bot: #ffffff;           /* bong bóng trợ lý */
+
+  --crisis-bg: #fff1ef;     /* khung tình huống nguy cấp */
+  --crisis-line: #f3b4aa;
+  --err-bg: #fff7e6;        /* khung báo lỗi */
+  --danger: #e5484d;
+}
+
+/* Giao diện tối (bật bằng nút 🌙) */
+:root[data-theme="dark"] {
+  --bg: #12131b;
+  --bg-glow:
+    radial-gradient(900px 500px at 0% 0%, rgba(91, 141, 239, 0.12) 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(124, 92, 240, 0.12) 0%, transparent 60%);
+  --card: #1c1e2a;
+  --glass: rgba(28, 30, 42, 0.78);
+  --text: #e8e9f3;
+  --muted: #9a9db5;
+  --line: #2d3042;
+  --hover: #262a3d;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+
+  --accent: #8b8cf5;
+  --accent-text: #ffffff;
+
+  --bot: #1c1e2a;
+
+  --crisis-bg: #3a1f1d;
+  --crisis-line: #8a4a44;
+  --err-bg: #3a2e18;
+  --danger: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
