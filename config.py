@@ -54,5 +54,5 @@ CRISIS_KEYWORDS = [
     "lam hai ban than", "khong con muon ton tai",
 ]
 
-# Liên hệ hiển thị khi gặp tình huống nguy cấp. NHỚ điền thông tin phòng tư vấn của trường bạn.
-SCHOOL_COUNSELING_CONTACT = "Phòng Công tác sinh viên / Phòng tư vấn tâm lý của trường (điền số điện thoại, email, vị trí phòng)"
+# Liên hệ hiển thị khi gặp tình huống nguy cấp.
+SCHOOL_COUNSELING_CONTACT = "Phòng Công tác sinh viên / Phòng tư vấn tâm lý của trường"
